@@ -1,6 +1,7 @@
 ﻿using System.IO;
 using System.Security.Permissions;
 using System.Text;
+using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
@@ -68,7 +69,12 @@ namespace diakok
                 Diak ujdiak = new Diak(nev, telefonszam.Text, emailcim.Text, int.Parse(zsebpenz.Text), telefonTipus.Text);
                 diakok.Add(ujdiak);
                 dgrid.Items.Refresh();
-                string fileba = JsonSerializer.Serialize<List<Diak>>(diakok);
+                var options = new JsonSerializerOptions
+                {
+                    WriteIndented = true,
+                    Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+                };
+                string fileba = JsonSerializer.Serialize<List<Diak>>(diakok, options);
                 File.WriteAllText("diakok.json", fileba);
             }
             catch (Exception ex)

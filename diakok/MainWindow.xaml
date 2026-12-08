@@ -14,17 +14,17 @@
         <StackPanel Grid.Column="0">
             <Button Margin="10" Content="JSON file feldolgozása" Click="feldolgozas"/>
             <Label Content="Vezetéknév" />
-            <TextBox x:Name="vezeteknev" Margin="5"/>
+            <TextBox x:Name="vezeteknev" Text="Hajdu" Margin="5"/>
             <Label Content="Keresztnév" />
-            <TextBox x:Name="keresztnev" Margin="5"/>
+            <TextBox x:Name="keresztnev" Text="Péter" Margin="5"/>
             <Label Content="Telefonszám" />
-            <TextBox x:Name="telefonszam" Margin="5"/>
+            <TextBox x:Name="telefonszam" Text="+36201234567" Margin="5"/>
             <Label Content="Emailcím" />
-            <TextBox x:Name="emailcim" Margin="5"/>
+            <TextBox x:Name="emailcim" Text="peter.hajdu@example.com" Margin="5"/>
             <Label Content="Zsebpénz" />
-            <TextBox x:Name="zsebpenz" Margin="5"/>
+            <TextBox x:Name="zsebpenz" Text="1000" Margin="5"/>
             <Label Content="Telefon típus" />
-            <ComboBox x:Name="telefonTipus" Margin="5">
+            <ComboBox x:Name="telefonTipus" SelectedIndex="1" Margin="5">
                 <ComboBoxItem Content="Android" />
                 <ComboBoxItem Content="iOS" />
                 <ComboBoxItem Content="Egyéb" />
