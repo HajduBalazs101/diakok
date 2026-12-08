@@ -19,14 +19,14 @@
             <TextBox x:Name="keresztnev" Text="Péter" Margin="5"/>
             <Label Content="Telefonszám" />
             <TextBox x:Name="telefonszam" Text="+36201234567" Margin="5"/>
-            <Label Content="Emailcím" />
+            <Label Content="Email cím" />
             <TextBox x:Name="emailcim" Text="peter.hajdu@example.com" Margin="5"/>
             <Label Content="Zsebpénz" />
             <TextBox x:Name="zsebpenz" Text="1000" Margin="5"/>
             <Label Content="Telefon típus" />
             <ComboBox x:Name="telefonTipus" SelectedIndex="1" Margin="10">
-                <ComboBoxItem Content="Android" />
-                <ComboBoxItem Content="iOS" />
+                <ComboBoxItem Content="android" />
+                <ComboBoxItem Content="iphone" />
                 <ComboBoxItem Content="Egyéb" />
             </ComboBox>
             <Button Margin="5" Content="Új diák hozzáadása" Click="hozzaadas"/>

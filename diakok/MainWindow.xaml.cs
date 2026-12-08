@@ -119,7 +119,18 @@ namespace diakok
                 telefonszam.Text = diak.telefonszám;
                 emailcim.Text = diak.emailcím;
                 zsebpenz.Text = diak.zsebpénz.ToString();
-                telefonTipus.Text = diak.telefonTípus;
+                if(diak.telefonTípus.ToLower() == "android")
+                {
+                    telefonTipus.SelectedIndex = 0;
+                }
+                else if (diak.telefonTípus.ToLower() == "ios" || diak.telefonTípus.ToLower() == "iphone")
+                {
+                    telefonTipus.SelectedIndex = 1;
+                }
+                else
+                {
+                    telefonTipus.SelectedIndex = 2;
+                }
             }
         }
     }
