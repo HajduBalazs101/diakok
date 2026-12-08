@@ -5,12 +5,15 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:diakok"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Diákok" Height="450" Width="800">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="200px" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
-        
+        <StackPanel Grid.Column="0">
+            <Button Margin="10" Content="JSON file feldolgozása"/>
+        </StackPanel>
+        <DataGrid x:Name="dgrid" Grid.Column="1" Margin="10"/>
     </Grid>
 </Window>
