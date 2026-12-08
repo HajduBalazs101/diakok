@@ -101,12 +101,14 @@ namespace diakok
 
         private void modositas(object sender, RoutedEventArgs e)
         {
-            if (dgrid.SelectedItem is Diak)
-            {
-                
-                dgrid.Items.Refresh();
-                jsonkiiras(diakok);
-            }
+            torles(sender, e);
+            hozzaadas(sender, e);
+            keresztnev.Text = "";
+            vezeteknev.Text = "";
+            telefonszam.Text = "";
+            emailcim.Text = "";
+            zsebpenz.Text = "";
+            telefonTipus.SelectedIndex = -1;
         }
 
         private void betoltes(object sender, SelectionChangedEventArgs e)
