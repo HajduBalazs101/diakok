@@ -1,5 +1,7 @@
-﻿using System.Security.Permissions;
+﻿using System.IO;
+using System.Security.Permissions;
 using System.Text;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -43,7 +45,9 @@ namespace diakok
 
         private void feldolgozas(object sender, RoutedEventArgs e)
         {
-
+            string json = File.ReadAllText("diakok.json");
+            List<Diak> diakok = JsonSerializer.Deserialize<List<Diak>>(json);
+            
         }
     }
 }
