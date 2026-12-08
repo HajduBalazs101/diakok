@@ -35,6 +35,11 @@ namespace diakok
     {
         public string keresztnév { get; set; }
         public string vezetéknév { get; set; }
+
+        public override string? ToString()
+        {
+            return vezetéknév + " " + keresztnév;
+        }
     }
     public partial class MainWindow : Window
     {
@@ -47,7 +52,7 @@ namespace diakok
         {
             string json = File.ReadAllText("diakok.json");
             List<Diak> diakok = JsonSerializer.Deserialize<List<Diak>>(json);
-            
+            dgrid.ItemsSource = diakok;
         }
     }
 }
