@@ -61,6 +61,17 @@ namespace diakok
             dgrid.ItemsSource = diakok;
         }
 
+        private void jsonkiiras(List<Diak> lista)
+        {
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+            string fileba = JsonSerializer.Serialize<List<Diak>>(lista, options);
+            File.WriteAllText("diakok.json", fileba);
+        }
+
         private void hozzaadas(object sender, RoutedEventArgs e)
         {
             try
@@ -69,19 +80,28 @@ namespace diakok
                 Diak ujdiak = new Diak(nev, telefonszam.Text, emailcim.Text, int.Parse(zsebpenz.Text), telefonTipus.Text);
                 diakok.Add(ujdiak);
                 dgrid.Items.Refresh();
-                var options = new JsonSerializerOptions
-                {
-                    WriteIndented = true,
-                    Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-                };
-                string fileba = JsonSerializer.Serialize<List<Diak>>(diakok, options);
-                File.WriteAllText("diakok.json", fileba);
+                jsonkiiras(diakok);
             }
             catch (Exception ex)
             {
 
                 MessageBox.Show(ex.Message,"Hiba", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+        }
+
+        private void torles(object sender, RoutedEventArgs e)
+        {
+            if(dgrid.SelectedItem is Diak)
+            {
+                diakok.Remove((Diak)dgrid.SelectedItem);
+                dgrid.Items.Refresh();
+                jsonkiiras(diakok);
+            }
+        }
+
+        private void modositas(object sender, RoutedEventArgs e)
+        {
+            
         }
     }
 }
