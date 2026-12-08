@@ -101,7 +101,26 @@ namespace diakok
 
         private void modositas(object sender, RoutedEventArgs e)
         {
-            
+            if (dgrid.SelectedItem is Diak)
+            {
+                
+                dgrid.Items.Refresh();
+                jsonkiiras(diakok);
+            }
+        }
+
+        private void betoltes(object sender, SelectionChangedEventArgs e)
+        {
+            if(dgrid.SelectedItem is Diak)
+            {
+                Diak diak = (Diak)dgrid.SelectedItem;
+                keresztnev.Text = diak.név.keresztnév;
+                vezeteknev.Text = diak.név.vezetéknév;
+                telefonszam.Text = diak.telefonszám;
+                emailcim.Text = diak.emailcím;
+                zsebpenz.Text = diak.zsebpénz.ToString();
+                telefonTipus.Text = diak.telefonTípus;
+            }
         }
     }
 }

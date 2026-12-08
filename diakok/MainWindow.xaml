@@ -33,6 +33,6 @@
             <Button Margin="5" Content="Törlés" Click="torles"/>
             <Button Margin="5" Content="Módosítás" Click="modositas"/>
         </StackPanel>
-        <DataGrid x:Name="dgrid" Grid.Column="1" Margin="10"/>
+        <DataGrid x:Name="dgrid" Grid.Column="1" Margin="10" SelectionChanged="betoltes"/>
     </Grid>
 </Window>
